@@ -1,0 +1,17 @@
+DROP DATABASE IF EXISTS BDD_SCRABBLE;
+CREATE DATABASE BDD_SCRABBLE CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE BDD_SCRABBLE;
+
+CREATE TABLE PARTIE (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    datePartie DATE NOT NULL,
+    nomJoueur1 VARCHAR(50) NOT NULL,
+    nomJoueur2 VARCHAR(50) NOT NULL,
+    scoreJoueur1 INT NOT NULL,
+    scoreJoueur2 INT NOT NULL
+);
+
+INSERT INTO PARTIE (datePartie, nomJoueur1, nomJoueur2, scoreJoueur1, scoreJoueur2) VALUES
+('2025-03-23', 'HUGO', 'MARION', 68, 125),
+('2025-03-12', 'LEO', 'BEN', 94, 131),
+('2025-03-10', 'HUGO', 'BEN', 126, 111);

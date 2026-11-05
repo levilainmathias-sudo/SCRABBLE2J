@@ -1,0 +1,31 @@
+﻿<Window x:Class="Scrabble2Joueurs.UI.Accueil"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="JEU DU SCRABBLE - MODE 2 JOUEURS" Height="450" Width="800"
+        WindowStartupLocation="CenterScreen">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="50"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Content="HISTORIQUE DES PARTIES" FontWeight="Bold"
+               HorizontalAlignment="Center" FontSize="14"/>
+
+        <DataGrid x:Name="dgParties" Grid.Row="1" AutoGenerateColumns="False"
+                  IsReadOnly="True" CanUserAddRows="False" HeadersVisibility="Column">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Date" Width="*"
+                                    Binding="{Binding DatePartie, StringFormat=dd/MM/yyyy}"/>
+                <DataGridTextColumn Header="Joueur 1" Width="*" Binding="{Binding NomJoueur1}"/>
+                <DataGridTextColumn Header="Joueur 2" Width="*" Binding="{Binding NomJoueur2}"/>
+                <DataGridTextColumn Header="Score 1" Width="*" Binding="{Binding ScoreJoueur1}"/>
+                <DataGridTextColumn Header="Score 2" Width="*" Binding="{Binding ScoreJoueur2}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Button x:Name="btnNouvellePartie" Grid.Row="2" Content="NOUVELLE PARTIE"
+                FontWeight="Bold" Margin="0,8,0,0" Click="btnNouvellePartie_Click"/>
+    </Grid>
+</Window>
